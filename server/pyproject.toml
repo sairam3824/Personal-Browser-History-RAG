@@ -1,0 +1,45 @@
+[project]
+name = "bhrag"
+version = "0.1.0"
+description = "Personal Browser History RAG server and CLI"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "anthropic>=0.51.0",
+  "chromadb>=0.5.5",
+  "fastapi>=0.115.0",
+  "httpx>=0.28.0",
+  "numpy>=1.26.0",
+  "platformdirs>=4.3.0",
+  "pydantic>=2.9.0",
+  "pydantic-settings>=2.6.0",
+  "rich>=13.9.0",
+  "sentence-transformers>=3.2.0",
+  "typer>=0.12.5",
+  "uvicorn>=0.32.0",
+]
+
+[project.optional-dependencies]
+sqlcipher = ["pysqlcipher3>=1.2.0"]
+mlx = ["mlx-lm>=0.19.0"]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-cov>=5.0.0",
+]
+
+[project.scripts]
+bhrag = "bhrag.cli:app"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
