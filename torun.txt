@@ -1,0 +1,77 @@
+Personal Browser History RAG - commands to run
+==============================================
+
+Prerequisites
+-------------
+1. Python 3.11+
+2. Node.js + npm
+3. Chrome, Brave, Arc, or another Chromium browser
+4. Optional: uv
+5. Optional: Ollama for local answer generation
+
+A) Start the server
+-------------------
+cd server
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev,sqlcipher]"
+bhrag setup
+bhrag serve
+
+Server URL:
+http://127.0.0.1:8765
+
+If SQLCipher installation fails and this is only for local development, use:
+export BHRAG_ALLOW_PLAIN_SQLITE=1
+pip install -e ".[dev]"
+bhrag setup
+bhrag serve
+
+B) Build the browser extension
+------------------------------
+Open a second terminal from the project root:
+
+cd extension
+npm install
+npm run build
+
+C) Load the extension in the browser
+------------------------------------
+1. Open chrome://extensions
+2. Enable Developer Mode
+3. Click Load unpacked
+4. Select this folder:
+   extension/dist
+5. Open the extension popup
+6. Enter the same passphrase used during bhrag setup
+7. Initialize the encrypted store if prompted
+
+D) Optional local LLM setup
+---------------------------
+ollama pull phi3:mini
+ollama serve
+
+E) Useful CLI commands
+----------------------
+Run from server/ with the virtual environment active:
+
+bhrag query "What did I read about SQLCipher?"
+bhrag timeline
+bhrag stats
+
+F) Run tests
+------------
+cd server
+source .venv/bin/activate
+pytest
+
+G) Rebuild extension after UI changes
+-------------------------------------
+cd extension
+npm run build
+
+Then reload the extension from chrome://extensions.
+
+H) License
+----------
+This project uses the MIT License. See LICENSE.
