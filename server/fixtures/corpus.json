@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://example.com/lora-quantization",
+    "title": "LoRA Quantization in Practice",
+    "content": "LoRA quantization combines low-rank adapters with 4-bit or 8-bit weight compression so large language models fit on consumer hardware. The article compared QLoRA against full fine-tuning, noted that NF4 quantization preserved quality well, and explained that the adapters still train in higher precision while the base model stays quantized.",
+    "timestamp": "2026-03-14T10:00:00+00:00"
+  },
+  {
+    "url": "https://example.com/sqlcipher-browser-memory",
+    "title": "Encrypting Personal Knowledge Stores with SQLCipher",
+    "content": "SQLCipher adds transparent AES-256 encryption to SQLite databases. A local-first browser memory tool can prompt for a passphrase on setup, use PRAGMA key when opening the database, and keep all page text on-device by default.",
+    "timestamp": "2026-03-19T09:30:00+00:00"
+  },
+  {
+    "url": "https://example.com/vision-transformers",
+    "title": "Understanding Vision Transformers",
+    "content": "Vision transformers split an image into patches, embed each patch, and apply attention over the token sequence. The article emphasized positional embeddings and scaling laws for image classification.",
+    "timestamp": "2026-02-01T08:00:00+00:00"
+  }
+]
