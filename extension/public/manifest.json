@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Personal Browser History RAG",
+  "description": "Index the full text of pages you read and query them locally with citations.",
+  "version": "0.1.0",
+  "permissions": ["history", "storage", "tabs"],
+  "host_permissions": ["http://localhost:8765/*", "http://127.0.0.1:8765/*", "<all_urls>"],
+  "action": {
+    "default_title": "Browser History RAG",
+    "default_popup": "index.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

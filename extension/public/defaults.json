@@ -1,0 +1,19 @@
+{
+  "serverUrl": "http://127.0.0.1:8765",
+  "pauseIndexing": false,
+  "excludeIncognito": true,
+  "answerEngine": "local",
+  "anthropicApiKey": "",
+  "passphrase": "",
+  "blocklist": [
+    "*://mail.google.com/*",
+    "*://outlook.live.com/*",
+    "*://*.slack.com/*",
+    "*://*.bank*/*",
+    "*://*.chase.com/*",
+    "*://*.capitalone.com/*",
+    "*://*.paypal.com/*",
+    "*://*.stripe.com/*",
+    "*://*.1password.com/*"
+  ]
+}
